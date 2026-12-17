@@ -47,7 +47,7 @@ export default function ContributorProfileCard() {
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#5B63D6]/15 text-[#8B92E8]">
-            <UserRound className="h-5 w-5" />
+            <UserRound className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
             <h2 className="text-lg font-semibold text-white">Contributor profile</h2>
@@ -65,7 +65,14 @@ export default function ContributorProfileCard() {
       </div>
 
       <div className="mt-5">
-        <div className="h-2 overflow-hidden rounded-full bg-[#1F2937]">
+        <div
+          className="h-2 overflow-hidden rounded-full bg-[#1F2937]"
+          role="progressbar"
+          aria-label="Profile completion"
+          aria-valuenow={completion.percentage}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <div
             className="h-full rounded-full bg-gradient-to-r from-[#5B63D6] to-[#8B92E8] transition-all duration-300"
             style={{ width: `${completion.percentage}%` }}
@@ -77,6 +84,7 @@ export default function ContributorProfileCard() {
         {PROFILE_FIELDS.map((field) => {
           const isComplete = Boolean(profile[field.key]?.trim());
           const isTextArea = field.key === "bio" || field.key === "skills";
+          const fieldId = `profile-${field.key}`;
 
           return (
             <div
@@ -89,19 +97,22 @@ export default function ContributorProfileCard() {
             >
               <div className="flex items-start gap-2">
                 {isComplete ? (
-                  <CheckCircle2 className="mt-1 h-4 w-4 text-emerald-400" />
+                  <CheckCircle2 className="mt-1 h-4 w-4 text-emerald-400" aria-hidden="true" />
                 ) : (
-                  <Circle className="mt-1 h-4 w-4 text-[#5A6578]" />
+                  <Circle className="mt-1 h-4 w-4 text-[#5A6578]" aria-hidden="true" />
                 )}
                 <div className="flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <label className="text-sm font-medium text-white">{field.label}</label>
+                    <label htmlFor={fieldId} className="text-sm font-medium text-white">
+                      {field.label}
+                    </label>
                     <span className="text-xs text-[#5A6578]">
                       {isComplete ? "Filled" : "Missing"}
                     </span>
                   </div>
                   {isTextArea ? (
                     <textarea
+                      id={fieldId}
                       value={profile[field.key] ?? ""}
                       onChange={(event) => updateField(field.key, event.target.value)}
                       rows={2}
@@ -110,6 +121,7 @@ export default function ContributorProfileCard() {
                     />
                   ) : (
                     <input
+                      id={fieldId}
                       value={profile[field.key] ?? ""}
                       onChange={(event) => updateField(field.key, event.target.value)}
                       className="mt-2 w-full rounded-lg border border-[#2F3547] bg-[#111827] px-3 py-2 text-sm text-white outline-none ring-0"

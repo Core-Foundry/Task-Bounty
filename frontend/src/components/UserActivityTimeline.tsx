@@ -168,12 +168,13 @@ export function UserActivityTimeline({
           </div>
 
           <button
+            type="button"
             onClick={() => void refetch()}
             className="p-1.5 rounded-xl border border-[#2F3547] bg-[#0F172A] text-[#5A6578] hover:text-white hover:border-[#5B63D6]/40 transition-colors"
             title="Refresh activities"
             aria-label="Refresh activities"
           >
-            <RefreshCw className="h-4 w-4" />
+            <RefreshCw className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
