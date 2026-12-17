@@ -118,6 +118,28 @@ jobs:
           fi
 
       # -----------------------------------
+      # Code coverage (refs #39)
+      # -----------------------------------
+      - name: Generate coverage report
+        run: |
+          if [ "${{ steps.pm.outputs.manager }}" = "pnpm" ]; then
+            pnpm test:coverage
+          elif [ "${{ steps.pm.outputs.manager }}" = "yarn" ]; then
+            yarn test:coverage
+          else
+            npm run test:coverage
+          fi
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage-report
+          path: frontend/coverage/
+          if-no-files-found: error
+          retention-days: 14
+
+      # -----------------------------------
       # Regression tests
       # -----------------------------------
       - name: Run regression tests

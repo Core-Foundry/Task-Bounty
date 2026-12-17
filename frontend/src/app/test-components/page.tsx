@@ -19,7 +19,11 @@ function InputField({
   error?: string;
 }) {
   const generatedId = React.useId();
-  const errorId = `${generatedId}-error`;
+  const childId = React.isValidElement<{ id?: string }>(children)
+    ? children.props.id
+    : undefined;
+  const fieldId = childId ?? generatedId;
+  const errorId = `${fieldId}-error`;
 
   // Inject id and aria-describedby into the direct child so the <label htmlFor>
   // and the error message are both programmatically linked to the input.
@@ -28,7 +32,7 @@ function InputField({
       ? React.cloneElement(
           children as React.ReactElement<React.HTMLAttributes<HTMLElement> & { id?: string }>,
           {
-            id: (children as React.ReactElement<{ id?: string }>).props.id ?? generatedId,
+            id: fieldId,
             ...(error
               ? { "aria-invalid": "true" as const, "aria-describedby": errorId }
               : {}),
@@ -38,7 +42,7 @@ function InputField({
 
   return (
     <div className="space-y-2">
-      <label htmlFor={generatedId} className="text-sm font-medium text-foreground">{label}</label>
+      <label htmlFor={fieldId} className="text-sm font-medium text-foreground">{label}</label>
       {enhancedChild}
       {error ? (
         <p id={errorId} className="text-xs text-destructive" aria-live="polite">

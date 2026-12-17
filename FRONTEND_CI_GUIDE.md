@@ -29,7 +29,26 @@ The Frontend CI pipeline has been successfully implemented using GitHub Actions.
 - **Configuration**: Uses existing ESLint config in `frontend/eslint.config.mjs`
 - **Note**: Currently set to `continue-on-error: true` (non-blocking) for warnings
 
-### 3. Dependency Vulnerability Scan (separate workflow)
+### 3. Code Coverage
+
+- **Command**: `pnpm test:coverage` (or `npm run test:coverage` / `yarn test:coverage`)
+- **Tooling**: Vitest with `@vitest/coverage-v8` (configured in `frontend/vitest.config.ts`)
+- **Purpose**: Generates a V8 coverage report on every frontend CI run
+- **Reporters**: `text`, `lcov`, and `json-summary` written to `frontend/coverage/`
+- **CI Artifact**: Uploaded as `frontend-coverage-report` (retained for 14 days) via `actions/upload-artifact@v4`
+- **Local verification**:
+
+  ```bash
+  cd frontend
+  pnpm test:coverage
+  # Open frontend/coverage/lcov-report/index.html for a browsable report
+  ```
+
+- **Rust contracts**: contract coverage is not generated in CI to avoid adding
+  `cargo-llvm-cov`/`cargo-tarpaulin` toolchain steps. Contributors can run
+  `cargo llvm-cov --locked` locally in `contract/` if they want a Rust coverage report.
+
+### 3b. Dependency Vulnerability Scan (separate workflow)
 
 Frontend package advisories are scanned by [`.github/workflows/dependency-scan.yml`](.github/workflows/dependency-scan.yml) using `pnpm audit`. Reports are uploaded as CI artifacts and summarized on the Actions run page. See [`DEPENDENCY_SCANNING.md`](./DEPENDENCY_SCANNING.md) for full details, local commands, and Dependabot configuration.
 ### 3. HTTP security headers (config loaded at build)

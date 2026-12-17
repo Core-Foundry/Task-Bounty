@@ -46,7 +46,7 @@ export default function TestComponents() {
       {/* Input Test */}
       <section>
         <h2 className="text-xl font-semibold mb-4">Input</h2>
-        <Input placeholder="Enter text..." />
+        <Input aria-label="Example input" placeholder="Enter text..." />
       </section>
 
       {/* Badge Test */}
