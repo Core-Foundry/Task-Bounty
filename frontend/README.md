@@ -98,6 +98,12 @@ Unit tests are written with [Vitest](https://vitest.dev):
 pnpm test
 ```
 
+Generate a V8 coverage report (written to `frontend/coverage/`):
+
+```bash
+pnpm test:coverage
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
